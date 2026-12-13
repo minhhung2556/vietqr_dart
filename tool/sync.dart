@@ -29,6 +29,11 @@ Future<void> main(List<String> args) async {
       ? Directory(args[upstreamIndex + 1]).absolute.path
       : await _fetchUpstream(config);
 
+  if (args.contains('--fetch-only')) {
+    stdout.writeln(upstreamDir);
+    return;
+  }
+
   final commit =
       (await _run('git', ['rev-parse', 'HEAD'], workingDirectory: upstreamDir))
           .trim();
