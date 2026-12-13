@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1.8.2
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
+  scan:
+    name: QR images scan with an independent reader
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1.8.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: dart pub get
+      - run: dart run tool/sync.dart --fetch-only
+      - run: dart run tool/scan_check.dart
+      - run: node tool/scan_check.js .upstream/vietqr-node
+
+  publish-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1.8.2
+      - run: dart pub get
+      - run: dart pub publish --dry-run

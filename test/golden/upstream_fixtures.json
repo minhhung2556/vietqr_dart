@@ -1,0 +1,468 @@
+{
+  "upstream": {
+    "repo": "vietqr/vietqr-node",
+    "ref": "refs/pull/7/head",
+    "commit": "b963e0f859b7cd833394068d096b7f596648f47f"
+  },
+  "golden": {
+    "generate": [
+      {
+        "input": {},
+        "output": {
+          "code": "11",
+          "desc": "Missing accountNo!"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970415"
+        },
+        "output": {
+          "code": "11",
+          "desc": "Missing accountNo!"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888"
+        },
+        "output": {
+          "code": "12",
+          "desc": "Missing ACQID!"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415"
+        },
+        "output": {
+          "code": "13",
+          "desc": "Missing accountName!"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415",
+          "accountName": "QUY VAC XIN PHONG CHONG COVID",
+          "addInfo": "Ung Ho Quy Vac Xin",
+          "amount": 79000
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970415",
+            "accountName": "QUY VAC XIN PHONG CHONG COVID",
+            "qrCode": "00020101021238560010A0000007270126000697041501121133666688880208QRIBFTTA53037045405790005802VN62220818Ung Ho Quy Vac Xin63043ACF",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "ICB",
+          "accountName": "Nguyễn Văn Ấn",
+          "addInfo": "Chuyển khoản tiền nhà đ Đ",
+          "amount": "1500000"
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970415",
+            "accountName": "NGUYEN VAN AN",
+            "qrCode": "00020101021238560010A0000007270126000697041501121133666688880208QRIBFTTA5303704540715000005802VN62290825Chuyen khoan tien nha d D630477DE",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "vietinbank",
+          "accountName": "Trần Thị Bích Ngọc",
+          "addInfo": "Thanh toán hóa đơn #123 - tháng 12"
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970415",
+            "accountName": "TRAN THI BICH NGOC",
+            "qrCode": "00020101021138560010A0000007270126000697041501121133666688880208QRIBFTTA53037045802VN62350831Thanh toan hoa don 123 thang 126304BE84",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "vcb",
+          "accountName": "LÊ PHƯỚC THỌ 2",
+          "amount": 0
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970436",
+            "accountName": "LE PHUOC THO",
+            "qrCode": "00020101021138560010A0000007270126000697043601121133666688880208QRIBFTTA53037045802VN6304968C",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "vcb",
+          "accountName": "Ana",
+          "addInfo": "x"
+        },
+        "output": {
+          "code": "23",
+          "desc": "Invalid accountName - Tên tài khoản là tiếng Việt không dấu, viết hoa, tối thiểu 5 ký tự, tối đa 50 kí tự, không chứa các ký tự đặc biệt."
+        }
+      },
+      {
+        "input": {
+          "accountNo": "12",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A"
+        },
+        "output": {
+          "code": "21",
+          "desc": "Invalid accountNo - số tài khoản thụ hưởng nhập số hoặc chữ(alias, nickname), tối thiểu 4 ký tự, tối đa 25 kí tự"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "abc-123",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A"
+        },
+        "output": {
+          "code": "21",
+          "desc": "Invalid accountNo - số tài khoản thụ hưởng nhập số hoặc chữ(alias, nickname), tối thiểu 4 ký tự, tối đa 25 kí tự"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "12345",
+          "accountName": "Nguyen Van A"
+        },
+        "output": {
+          "code": "22",
+          "desc": "Invalid acqId - Mã định danh ngân hàng (thường gọi là BIN) 6 chữ số, quy đinh bởi ngân hàng nước. Xem BIN tại https://api.vietqr.io/v2/banks "
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "unknownbank",
+          "accountName": "Nguyen Van A"
+        },
+        "output": {
+          "code": "22",
+          "desc": "Invalid acqId - Mã định danh ngân hàng (thường gọi là BIN) 6 chữ số, quy đinh bởi ngân hàng nước. Xem BIN tại https://api.vietqr.io/v2/banks "
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A",
+          "amount": "12a"
+        },
+        "output": {
+          "code": "24",
+          "desc": "Invalid amount - Trường chỉ nhập số, tối đa 13 kí tự"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A",
+          "amount": "12345678901234"
+        },
+        "output": {
+          "code": "24",
+          "desc": "Invalid amount - Trường chỉ nhập số, tối đa 13 kí tự"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A",
+          "addInfo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970415",
+            "accountName": "NGUYEN VAN A",
+            "qrCode": "00020101021138560010A0000007270126000697041501121133666688880208QRIBFTTA53037045802VN62990895aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa63041257",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "113366668888",
+          "acqId": "970415",
+          "accountName": "Nguyen Van A",
+          "addInfo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "output": {
+          "code": "25",
+          "desc": "Invalid addInfo - Nội dung chuyển khoản tối đa 95 kí tự sau khi bỏ dấu và kí tự đặc biệt"
+        }
+      },
+      {
+        "input": {
+          "accountNo": "ALIAS01",
+          "acqId": " 970436 ",
+          "accountName": "Pham Dinh Hung",
+          "addInfo": "cafe   sua  da",
+          "amount": 25000
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970436",
+            "accountName": "PHAM DINH HUNG",
+            "qrCode": "00020101021238510010A000000727012100069704360107ALIAS010208QRIBFTTA53037045405250005802VN62150811cafe sua da63043322",
+            "qrDataURL": null
+          }
+        }
+      },
+      {
+        "input": {
+          "accountNo": "0123456789",
+          "acqId": "mbbank",
+          "accountName": "Đặng Ngọc Ánh",
+          "addInfo": "Ủng hộ quỹ",
+          "amount": 100000
+        },
+        "output": {
+          "code": "00",
+          "desc": "Gen VietQR successful!",
+          "data": {
+            "acqId": "970422",
+            "accountName": "DANG NGOC ANH",
+            "qrCode": "00020101021238540010A00000072701240006970422011001234567890208QRIBFTTA530370454061000005802VN62140810Ung ho quy6304E831",
+            "qrDataURL": null
+          }
+        }
+      }
+    ],
+    "genQRText": [
+      {
+        "input": {
+          "acqId": "970415",
+          "accountNo": "113366668888",
+          "amount": 790000,
+          "addInfo": "dong qop quy vac xin"
+        },
+        "output": {
+          "text": "00020101021238560010A0000007270126000697041501121133666688880208QRIBFTTA530370454067900005802VN62240820dong qop quy vac xin6304528C"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970436",
+          "accountNo": "0011002299881"
+        },
+        "output": {
+          "text": "00020101021138570010A00000072701270006970436011300110022998810208QRIBFTTA53037045802VN63047B43"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970422",
+          "accountNo": "0123456789",
+          "amount": 10000
+        },
+        "output": {
+          "text": "00020101021238540010A00000072701240006970422011001234567890208QRIBFTTA53037045405100005802VN630440A9"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970407",
+          "accountNo": "1903456789012",
+          "amount": 9999999999999
+        },
+        "output": {
+          "text": "00020101021238570010A00000072701270006970407011319034567890120208QRIBFTTA5303704541399999999999995802VN630485F9"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970436",
+          "accountNo": "1",
+          "amount": 1
+        },
+        "output": {
+          "text": "00020101021238450010A00000072701150006970436010110208QRIBFTTA5303704540115802VN63040054"
+        }
+      },
+      {
+        "input": {
+          "acqId": "VCB",
+          "accountNo": "123"
+        },
+        "output": {
+          "error": "TypeError"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970436",
+          "accountNo": ""
+        },
+        "output": {
+          "error": "TypeError"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970436",
+          "accountNo": "123",
+          "addInfo": "đ"
+        },
+        "output": {
+          "error": "TypeError"
+        }
+      },
+      {
+        "input": {
+          "acqId": "970436",
+          "accountNo": "123",
+          "addInfo": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "output": {
+          "error": "RangeError"
+        }
+      }
+    ],
+    "quickLink": [
+      {
+        "input": {
+          "bank": "970415",
+          "accountName": "QUY VAC XIN PHONG CHONG COVID",
+          "accountNumber": "113366668888",
+          "amount": "79000",
+          "memo": "Ung Ho Quy Vac Xin",
+          "template": "compact"
+        },
+        "output": "https://img.vietqr.io/image/970415-113366668888-compact.png?amount=79000&addInfo=Ung%20Ho%20Quy%20Vac%20Xin&accountName=QUY%20VAC%20XIN%20PHONG%20CHONG%20COVID"
+      },
+      {
+        "input": {
+          "bank": "970415",
+          "accountNumber": "113366668888"
+        },
+        "output": "https://img.vietqr.io/image/970415-113366668888-qr_only.png"
+      },
+      {
+        "input": {
+          "bank": "vcb",
+          "accountNumber": "0011002299881",
+          "amount": "50000",
+          "memo": "a&b=c d/é",
+          "template": "compact2",
+          "media": ".jpg"
+        },
+        "output": "https://img.vietqr.io/image/vcb-0011002299881-compact2.jpg?amount=50000&addInfo=a%26b%3Dc%20d%2F%C3%A9"
+      },
+      {
+        "input": {
+          "bank": "vcb",
+          "accountNumber": "0011002299881",
+          "template": "print",
+          "media": ".svg"
+        },
+        "output": "https://img.vietqr.io/image/vcb-0011002299881-print.svg"
+      },
+      {
+        "input": {
+          "bank": "vcb",
+          "accountNumber": "0011002299881",
+          "media": ".png"
+        },
+        "output": "https://img.vietqr.io/image/vcb-0011002299881-qr_only.png"
+      },
+      {
+        "input": {
+          "bank": "vcb",
+          "accountNumber": "0011002299881",
+          "media": "jpg"
+        },
+        "output": "https://img.vietqr.io/image/vcb-0011002299881-qr_only.png"
+      }
+    ],
+    "findBank": [
+      {
+        "input": "970415",
+        "output": "970415"
+      },
+      {
+        "input": "ICB",
+        "output": "970415"
+      },
+      {
+        "input": "icb",
+        "output": "970415"
+      },
+      {
+        "input": "VietinBank",
+        "output": "970415"
+      },
+      {
+        "input": "vietinbank",
+        "output": "970415"
+      },
+      {
+        "input": " Viet-Tin_Bank ",
+        "output": null
+      },
+      {
+        "input": "vcb",
+        "output": "970436"
+      },
+      {
+        "input": "MBBank",
+        "output": "970422"
+      },
+      {
+        "input": "mb bank",
+        "output": "970422"
+      },
+      {
+        "input": "nope",
+        "output": null
+      },
+      {
+        "input": "",
+        "output": null
+      },
+      {
+        "input": null,
+        "output": null
+      },
+      {
+        "input": "000000",
+        "output": null
+      }
+    ]
+  }
+}

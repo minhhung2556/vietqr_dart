@@ -1,0 +1,11 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    - "lib/src/data/*.g.dart"
+
+linter:
+  rules:
+    - public_member_api_docs
+    - prefer_single_quotes
+    - unawaited_futures
