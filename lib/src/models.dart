@@ -27,8 +27,7 @@ class Bank {
         name: json['name'] as String? ?? '',
         code: json['code'] as String? ?? '',
         bin: json['bin'] as String? ?? '',
-        shortName:
-            (json['shortName'] ?? json['short_name']) as String? ?? '',
+        shortName: (json['shortName'] ?? json['short_name']) as String? ?? '',
         swiftCode: json['swift_code'] as String?,
         logo: json['logo'] as String?,
         logoSvg: json['logoSvg'] as String?,
