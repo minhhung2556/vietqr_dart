@@ -9,30 +9,35 @@ const List<QrTemplate> templates = [
     name: 'Compact 2',
     template: 'compact2',
     size: '540x640',
-    demo: 'https://img.vietqr.io/image/vietinbank-113366668888-compact2.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
+    demo:
+        'https://img.vietqr.io/image/vietinbank-113366668888-compact2.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
   ),
   QrTemplate(
     name: 'Compact',
     template: 'compact',
     size: '540x540',
-    demo: 'https://img.vietqr.io/image/vietinbank-113366668888-compact.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
+    demo:
+        'https://img.vietqr.io/image/vietinbank-113366668888-compact.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
   ),
   QrTemplate(
     name: 'QR Only',
     template: 'qr_only',
     size: '480x480',
-    demo: 'https://img.vietqr.io/image/vietinbank-113366668888-qr_only.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
+    demo:
+        'https://img.vietqr.io/image/vietinbank-113366668888-qr_only.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
   ),
   QrTemplate(
     name: 'Print',
     template: 'print',
     size: '600x776',
-    demo: 'https://img.vietqr.io/image/vietinbank-113366668888-print.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
+    demo:
+        'https://img.vietqr.io/image/vietinbank-113366668888-print.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
   ),
   QrTemplate(
     name: 'Loax',
     template: 'loax',
     size: '2583x3719',
-    demo: 'https://img.vietqr.io/image/vietinbank-113366668888-loax.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
+    demo:
+        'https://img.vietqr.io/image/vietinbank-113366668888-loax.svg?amount=790000&addInfo=dong%20qop%20quy%20vac%20xin&accountName=Quy%20Vac%20Xin%20Covid',
   ),
 ];

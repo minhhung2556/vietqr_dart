@@ -28,9 +28,9 @@ Future<void> main(List<String> args) async {
       ? Directory(args[upstreamIndex + 1]).absolute.path
       : await _fetchUpstream(config);
 
-  final commit = (await _run('git', ['rev-parse', 'HEAD'],
-          workingDirectory: upstreamDir))
-      .trim();
+  final commit =
+      (await _run('git', ['rev-parse', 'HEAD'], workingDirectory: upstreamDir))
+          .trim();
   stdout.writeln('Upstream ${config['repo']} ${config['ref']} at $commit');
 
   final exported = jsonDecode(
@@ -57,11 +57,21 @@ Future<void> main(List<String> args) async {
   }
 
   final fixtures = {
-    'upstream': {'repo': config['repo'], 'ref': config['ref'], 'commit': commit},
+    'upstream': {
+      'repo': config['repo'],
+      'ref': config['ref'],
+      'commit': commit
+    },
     'golden': exported['golden'],
   };
   _write('test/golden/upstream_fixtures.json',
       '${const JsonEncoder.withIndent('  ').convert(fixtures)}\n');
+
+  await _run(Platform.resolvedExecutable, [
+    'format',
+    'lib/src/data',
+    'tool/sync.dart',
+  ]);
 
   config['commit'] = commit;
   _write('tool/upstream.json',
@@ -182,8 +192,8 @@ String _appsSource(List android, List ios) {
   for (final raw in ios) {
     final a = raw as Map<String, dynamic>;
     final id = a['appId'] as String;
-    byId[id] = {...?byId[id], ...a, 'iosLogo': a['appLogo']}
-      ..['androidLogo'] = byId[id]?['androidLogo'];
+    byId[id] = {...?byId[id], ...a, 'iosLogo': a['appLogo']}..['androidLogo'] =
+        byId[id]?['androidLogo'];
   }
   final ids = byId.keys.toList()..sort();
   final buffer = StringBuffer(_header)
@@ -231,8 +241,10 @@ String _templatesSource(List templates) {
 String _diacriticsSource(Map<String, dynamic> table) {
   final codes = table.keys.map(int.parse).toList()..sort();
   final buffer = StringBuffer(_header)
-    ..writeln('/// Letters with diacritics and the plain letters they decompose to,')
-    ..writeln('/// the same result as `normalize("NFD")` without combining marks.')
+    ..writeln(
+        '/// Letters with diacritics and the plain letters they decompose to,')
+    ..writeln(
+        '/// the same result as `normalize("NFD")` without combining marks.')
     ..writeln('const Map<int, String> diacritics = {');
   for (final code in codes) {
     buffer.writeln("  0x${code.toRadixString(16)}: ${_q(table['$code'])},");

@@ -290,7 +290,8 @@ const List<BankApp> bankApps = [
     bankName: 'Ngân hàng TMCP Quốc tế Việt Nam',
     autofill: false,
     monthlyInstall: 30000,
-    androidLogo: 'https://play-lh.googleusercontent.com/RRo7NaHuZaHpyJHJFPLp3ue4rK-BDe8MI4LquEFHs_mMtVET2ofH21PJn3t0vU7F3Q',
+    androidLogo:
+        'https://play-lh.googleusercontent.com/RRo7NaHuZaHpyJHJFPLp3ue4rK-BDe8MI4LquEFHs_mMtVET2ofH21PJn3t0vU7F3Q',
     iosLogo: null,
   ),
   BankApp(

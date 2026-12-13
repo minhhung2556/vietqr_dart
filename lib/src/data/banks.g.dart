@@ -327,7 +327,8 @@ const List<Bank> banks = [
   ),
   Bank(
     id: 57,
-    name: 'Tổng Công ty Dịch vụ số Viettel - Chi nhánh tập đoàn công nghiệp viễn thông Quân Đội',
+    name:
+        'Tổng Công ty Dịch vụ số Viettel - Chi nhánh tập đoàn công nghiệp viễn thông Quân Đội',
     code: 'VTLMONEY',
     bin: '971005',
     shortName: 'ViettelMoney',
@@ -359,7 +360,8 @@ const List<Bank> banks = [
   ),
   Bank(
     id: 56,
-    name: 'Trung tâm dịch vụ tài chính số VNPT- Chi nhánh Tổng công ty truyền thông (VNPT Fintech)',
+    name:
+        'Trung tâm dịch vụ tài chính số VNPT- Chi nhánh Tổng công ty truyền thông (VNPT Fintech)',
     code: 'VNPTMONEY',
     bin: '971011',
     shortName: 'VNPTMoney',
@@ -807,7 +809,8 @@ const List<Bank> banks = [
   ),
   Bank(
     id: 796,
-    name: 'Trung tâm Dịch vụ số Mobifone – Chi nhánh Tổng Công ty viễn thông Mobifone',
+    name:
+        'Trung tâm Dịch vụ số Mobifone – Chi nhánh Tổng Công ty viễn thông Mobifone',
     code: 'MVAS',
     bin: '971032',
     shortName: 'MVAS',
@@ -967,7 +970,8 @@ const List<Bank> banks = [
   ),
   Bank(
     id: 6,
-    name: 'Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)',
+    name:
+        'Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)',
     code: 'CBB',
     bin: '970444',
     shortName: 'CBBank',
