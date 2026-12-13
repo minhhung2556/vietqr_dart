@@ -9,6 +9,7 @@
 //   tool/upstream.json              upstream commit these files were built from
 //
 // Usage: dart run tool/sync.dart [--upstream <path to a vietqr-node checkout>]
+//        dart run tool/sync.dart --fetch-only   (only prepare .upstream/vietqr-node)
 import 'dart:convert';
 import 'dart:io';
 
