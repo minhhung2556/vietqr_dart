@@ -1,9 +1,8 @@
 name: vietqr_dart
 description: >-
-  Dart port of the vietqr npm package. Generates VietQR (NAPAS 247) payment
-  QR text and images offline, builds img.vietqr.io Quick Links and bank app
-  deeplinks, and ships the full bank list with logos.
-version: 1.0.0
+  Generate VietQR (NAPAS 247) payment QR codes offline, build Quick Link URLs
+  and bank app deeplinks, with the full Vietnamese bank list and logos.
+version: 1.0.1
 repository: https://github.com/minhhung2556/vietqr_dart
 issue_tracker: https://github.com/minhhung2556/vietqr_dart/issues
 topics:

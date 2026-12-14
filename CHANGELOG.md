@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Shorten the package description to meet the pub.dev length limit (60 to 180 characters).
+
 ## 1.0.0
 
 - Initial release, a Dart port of the [`vietqr`](https://github.com/vietqr/vietqr-node) npm package with the same API:
